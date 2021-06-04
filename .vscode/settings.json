@@ -1,0 +1,12 @@
+{
+    "files.associations": {
+        "rs485.h": "c",
+        "check.h": "c",
+        "gpio.h": "c",
+        "ad5791.h": "c",
+        "drv_motor.h": "c",
+        "dac_wave.h": "c",
+        "protocol.h": "c",
+        "airbag.h": "c"
+    }
+}
