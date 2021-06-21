@@ -46,7 +46,7 @@ void assert_failed(uint8_t *file, uint32_t line)
 */
 #pragma import(__use_no_semihosting)
 
-// 标准库需要的支持函数
+/* 标准库需要的支持函数 */
 struct __FILE 
 { 
     int handle; 
@@ -54,13 +54,13 @@ struct __FILE
 
 FILE __stdout;
 
-// 定义 _sys_exit() 以避免使用半主机模式    
+/* 定义 _sys_exit() 以避免使用半主机模式 */
 void _sys_exit(int x) 
 { 
     x = x; 
 }
 
-// 重定义 fputc 函数 
+/* 重定义 fputc 函数 */
 int fputc(int ch, FILE *f) 
 {
     while((USARTx_Debug->SR & 0X40) == 0);
@@ -124,9 +124,9 @@ USART_Dev usart1 =
     .dma.tx_IRQn            = DMA2_Stream7_IRQn,  
     .dma.tx_FLAG_TCIF       = DMA_FLAG_TCIF7,
 
-    .dma.rx_stream          = DMA2_Stream2,         // or Stream 5
+    .dma.rx_stream          = DMA2_Stream2,         /* or Stream 5 */
     .dma.rx_channel         = DMA_Channel_4,
-    .dma.rx_IRQn            = DMA2_Stream2_IRQn,    // or Stream 5
+    .dma.rx_IRQn            = DMA2_Stream2_IRQn,    /* or Stream 5 */
     .dma.rx_FLAG_TCIF       = DMA_FLAG_TCIF2,
 };
 
@@ -363,7 +363,7 @@ static void usart_configuration(USART_Dev *usart, uint32_t baudRate)
     rcc_periph_clock_enable(usart->USARTx, usart->RCC_Periph_USART);
     
     /* Enable the USART2 Pins Software Remapping    */
-    // GPIO_PinRemapConfig(usart->GPIO_Remap_USART, ENABLE);
+    /* GPIO_PinRemapConfig(usart->GPIO_Remap_USART, ENABLE); */
     
     /* USART configuration -------------------------------------------*/
       /* USART configured as follow:
@@ -402,7 +402,7 @@ void usart_user_define_init(USART_Dev *usart, USART_InitTypeDef *init_struct, ui
 {
     gpio_configuration(usart);
     
-    // usart_configuration(usart, baudRate);
+    /* usart_configuration(usart, baudRate); */
     rcc_periph_clock_enable(usart->USARTx, usart->RCC_Periph_USART);
     USART_Init(usart->USARTx, init_struct); /* Configure the USARTx */
 

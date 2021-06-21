@@ -23,8 +23,8 @@
 void delay_init(uint8_t SYSCLK)
 {
     SysTick_CLKSourceConfig(SysTick_CLKSource_HCLK_Div8);
-    fac_us = SYSCLK / 8;              // 不论是否使用 OS，fac_us 都需要使用
-    fac_ms = (uint16_t)fac_us * 1000; // 非 OS 下，代表每个 ms 需要的 systick 时钟数
+    fac_us = SYSCLK / 8;              /* 不论是否使用 OS，fac_us 都需要使用 */
+    fac_ms = (uint16_t)fac_us * 1000; /* 非 OS 下，代表每个 ms 需要的 systick 时钟数 */
 }
 
 /**
@@ -34,15 +34,15 @@ void delay_init(uint8_t SYSCLK)
 void delay_us(uint32_t us)
 {
     uint32_t temp;
-    SysTick->LOAD = us * fac_us;              // 时间加载
-    SysTick->VAL = 0x00;                      // 清空计数器
-    SysTick->CTRL |= SysTick_CTRL_ENABLE_Msk; // 开始倒数
+    SysTick->LOAD = us * fac_us;              /* 时间加载 */
+    SysTick->VAL = 0x00;                      /* 清空计数器 */
+    SysTick->CTRL |= SysTick_CTRL_ENABLE_Msk; /* 开始倒数 */
     do
     {
         temp = SysTick->CTRL;
-    } while ((temp & 0x01) && !(temp & (1 << 16))); // 等待时间到达
-    SysTick->CTRL &= ~SysTick_CTRL_ENABLE_Msk;      // 关闭计数器
-    SysTick->VAL = 0X00;                            // 清空计数器
+    } while ((temp & 0x01) && !(temp & (1 << 16))); /* 等待时间到达 */
+    SysTick->CTRL &= ~SysTick_CTRL_ENABLE_Msk;      /* 关闭计数器 */
+    SysTick->VAL = 0X00;                            /* 清空计数器 */
 }
 
 /**
@@ -56,15 +56,15 @@ void delay_us(uint32_t us)
 static void delay_xms(uint16_t ms)
 {
     uint32_t temp;
-    SysTick->LOAD = (uint32_t)ms * fac_ms;    // 时间加载(SysTick->LOAD为24bit)
-    SysTick->VAL = 0x00;                      // 清空计数器
-    SysTick->CTRL |= SysTick_CTRL_ENABLE_Msk; // 开始倒数
+    SysTick->LOAD = (uint32_t)ms * fac_ms;    /* 时间加载(SysTick->LOAD为24bit) */
+    SysTick->VAL = 0x00;                      /* 清空计数器 */
+    SysTick->CTRL |= SysTick_CTRL_ENABLE_Msk; /* 开始倒数 */
     do
     {
         temp = SysTick->CTRL;
-    } while ((temp & 0x01) && !(temp & (1 << 16))); // 等待时间到达
-    SysTick->CTRL &= ~SysTick_CTRL_ENABLE_Msk;      // 关闭计数器
-    SysTick->VAL = 0X00;                            // 清空计数器
+    } while ((temp & 0x01) && !(temp & (1 << 16))); /* 等待时间到达 */
+    SysTick->CTRL &= ~SysTick_CTRL_ENABLE_Msk;      /* 关闭计数器 */
+    SysTick->VAL = 0X00;                            /* 清空计数器 */
 }
 
 /**
@@ -73,8 +73,8 @@ static void delay_xms(uint16_t ms)
  */
 void delay_ms(uint16_t ms)
 {
-    // 这里用 540, 是考虑到某些客户可能超频使用，
-    // 比如超频到 248M 的时候，delay_xms 最大只能延时 541ms 左右了
+    /* 这里用 540, 是考虑到某些客户可能超频使用， */
+    /* 比如超频到 248M 的时候，delay_xms 最大只能延时 541ms 左右了 */
     uint8_t repeat = ms / 540;
     uint16_t remain = ms % 540;
 
