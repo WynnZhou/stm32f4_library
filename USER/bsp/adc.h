@@ -1,14 +1,14 @@
 /*
- * @Description: 
- * @FilePath: /STM32/USER/bsp/adc.h
+ * @Description:
+ * @FilePath: /stm32f4_library/USER/bsp/adc.h
  * @Author: Wei Zhou
  * @Github: https://github.com/zromyk
  * @Date: 2021-04-28 15:25:19
  * @LastEditors: Wei Zhou
- * @LastEditTime: 2021-04-28 15:25:19
+ * @LastEditTime: 2021-09-05 13:29:25
  * @Copyright: Copyright  2017 muyiro. All rights reserved.
  */
- 
+
 #ifndef ADC_INIT_H
 #define ADC_INIT_H
 
@@ -47,7 +47,7 @@ void adc_init(ADC_TypeDef* ADCx, PIN_Dev pin);
 /**
  * @brief  ADC initialize.
  * @param  ADCx: where x can be 1, 2 or 3 to select the ADC peripheral.
- * @param  ADC_Channel: the ADC channel to configure. 
+ * @param  ADC_Channel: the ADC channel to configure.
  *         This parameter can be one of the following values:
  *         @arg from ADC_Channel_0 to ADC_Channel_18
  * @retval None

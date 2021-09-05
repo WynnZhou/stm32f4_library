@@ -1,5 +1,5 @@
 /*
- * @Description: 
+ * @Description:
  * @FilePath: /STM32/USER/bsp/tim.c
  * @Author: Wei Zhou
  * @Github: https://github.com/zromyk
@@ -14,21 +14,21 @@
 #include "nvic.h"
 #include "rcc.h"
 
-tim_dev tim3 =
+TIM_Dev tim3 =
 {
     .TIMx           = TIM3,
     .RCC_Periph_TIM = RCC_APB1Periph_TIM3,
     .TIMx_IRQn      = TIM3_IRQn
 };
 
-tim_dev tim7 =
+TIM_Dev tim7 =
 {
     .TIMx           = TIM7,
     .RCC_Periph_TIM = RCC_APB1Periph_TIM7,
     .TIMx_IRQn      = TIM7_IRQn
 };
 
-void tim_us_init(tim_dev *tim, uint16_t us, uint8_t priority, uint8_t subPriority)
+void tim_us_init(TIM_Dev *tim, uint16_t us, uint8_t priority, uint8_t subPriority)
 {
     TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStruct;
 
@@ -45,7 +45,7 @@ void tim_us_init(tim_dev *tim, uint16_t us, uint8_t priority, uint8_t subPriorit
     TIM_Cmd(tim->TIMx, ENABLE);
 }
 
-void tim_ms_init(tim_dev *tim, uint16_t ms, uint8_t priority, uint8_t subPriority)
+void tim_ms_init(TIM_Dev *tim, uint16_t ms, uint8_t priority, uint8_t subPriority)
 {
     TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStruct;
 

@@ -1,11 +1,11 @@
 /*
- * @Description: 
- * @FilePath: /STM32/USER/bsp/usart.h
+ * @Description:
+ * @FilePath: /stm32f4_library/USER/bsp/usart.h
  * @Author: Wei Zhou
  * @Github: https://github.com/zromyk
  * @Date: 2021-04-28 15:25:19
  * @LastEditors: Wei Zhou
- * @LastEditTime: 2021-04-28 22:01:07
+ * @LastEditTime: 2021-09-05 13:28:05
  * @Copyright: Copyright ? 2017 muyiro. All rights reserved.
  */
 
@@ -30,20 +30,20 @@
 | UART8          |               |                |                |
 */
 
-typedef struct 
+typedef struct
 {
     USART_TypeDef   * const USARTx;
     uint32_t        const RCC_Periph_USART;
     uint8_t         const GPIO_AF_USART;
     PIN_Dev         const pin_rx;
     PIN_Dev         const pin_tx;
-    
+
     uint8_t         * const tx_buf;
     uint8_t         * const rx_buf;
     uint32_t        const tx_buf_size;
     uint32_t        const rx_buf_size;
     uint32_t        rx_cnt;
-    
+
     IRQn_Type       const USARTx_IRQn;
 
     DMA_Dev         dma;
@@ -107,7 +107,7 @@ extern USART_Dev usart6;
     usart_dma_rx_init(&usart1);
     usart_dma_tx_init(&usart1, 0, 1);
     usart_dma_tx_size_enable(&usart1, // size of buffer //);
-    //// or use: 
+    //// or use:
     // usart_dma_tx_enable(&usart1); // Send size of usart1 buffer.
 */
 
@@ -163,7 +163,7 @@ void usart_dma_tx_size_enable(USART_Dev *usart, uint32_t size);
  * @param  *usart:  point to a USART_Dev.
  * @retval None
  */
-void usart_dma_tx_enable(USART_Dev *usart); 
+void usart_dma_tx_enable(USART_Dev *usart);
 
 /* Send information functions ------------------------------------------------------- */
 /**
